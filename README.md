@@ -432,3 +432,9 @@ Run the migration script: `flyway migrate`
 `{ data: {...} }` → `{ items: [...] }` (paginated)
 
 See [MIGRATION-v2.md](MIGRATION-v2.md) for full details.
+
+
+## ✨ Have fun!
+This is a spare-time hobby project.
+No SLA, maintenance happens on free time.
+⭐ Star if you like it!
