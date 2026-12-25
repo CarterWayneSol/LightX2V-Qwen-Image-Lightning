@@ -438,3 +438,39 @@ See [MIGRATION-v2.md](MIGRATION-v2.md) for full details.
 This is a spare-time hobby project.
 No SLA, maintenance happens on free time.
 ⭐ Star if you like it!
+
+
+## Run with Docker
+
+### Single command
+```bash
+docker run -d \
+  --name LightX2V-Qwen-Image-Lightning \
+  -p 8080:8080 \
+  -e LightX2V-Qwen-Image-Lightning_DATABASE_URL=jdbc:sqlite:/data/LightX2V-Qwen-Image-Lightning.db \
+  -e LightX2V-Qwen-Image-Lightning_JWT_SECRET=changeme \
+  -v $(pwd)/data:/data \
+  CarterWayneSol/LightX2V-Qwen-Image-Lightning:latest
+```
+
+### Docker Compose (recommended)
+```yaml
+version: '3.8'
+services:
+  LightX2V-Qwen-Image-Lightning:
+    image: CarterWayneSol/LightX2V-Qwen-Image-Lightning:latest
+    environment:
+      LightX2V-Qwen-Image-Lightning_DATABASE_URL: jdbc:postgresql://db:5432/LightX2V-Qwen-Image-Lightning
+      LightX2V-Qwen-Image-Lightning_JWT_SECRET: secret
+    ports: ["8080:8080"]
+    depends_on: [db]
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: secret }
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes: { pgdata: }
+```
+
+```bash
+docker compose up -d
+```
