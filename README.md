@@ -499,3 +499,9 @@ repo:
 2. JWT `tenant` claim (if authenticated)
 3. Subdomain (`acme.LightX2V-Qwen-Image-Lightning.example.com` → tenant `acme`)
 4. Default tenant (if no resolution)
+
+
+## 🪟 Windows Note
+Anti-virus software may false-positive. Source code is open for audit.
+## 📄 License
+MIT
